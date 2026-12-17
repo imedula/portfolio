@@ -1,187 +1,1858 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport"
-     content="width=device-width, initial-scale=1.0">
-    <title>Portfolio</title>
-    <link rel="stylesheet" href="style.css">
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Medula. — Iuri Medulashvili | Front-End & Full-Stack Developer</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Configuration with custom minimalist tokens -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+            body: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            surface: {
+              base: '#0b0f0d',
+              card: '#111714',
+              elevated: '#161f1b',
+            },
+            border: {
+              subtle: '#1f2924',
+              strong: '#2b3a33',
+            },
+            emerald: {
+              400: '#34d399',
+              500: '#10b981',
+              600: '#059669',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base minimalist dark surface and font rendering */
+    body {
+      background-color: #0b0f0d;
+      color: #f3f6f4;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    }
+
+    /* Subtle grid background for hero minimalism */
+    .bg-grid-subtle {
+      background-size: 44px 44px;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    }
+
+    /* Custom clean scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0f0d;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1f2924;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #2e3d36;
+    }
+
+    /* Print / Save CV optimization */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-break-inside-avoid {
+        break-inside: avoid;
+      }
+      .print-card {
+        background: #ffffff !important;
+        border: 1px solid #d1d5db !important;
+        color: #111827 !important;
+      }
+    }
+  </style>
 </head>
-<body>
-    
-    <header class="header">
-        <a href="#home" class="logo">
-            <span>Medula</span></a>
 
-            <i class='bx bx-menu' id="menu-icon"></i>
+<body class="antialiased selection:bg-emerald-500/20 selection:text-emerald-300">
+  <!-- Toast Notification Container -->
+  <div
+    id="toast-container"
+    class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none no-print"
+    aria-live="polite"
+  ></div>
 
-            <nav class="navbar">
-                <a href="#home" class="active"><i class='bx bx-home-alt'></i> Home</a>
-                <a href="#about"><i class='bx bx-user'></i> About</a>
-                <a href="#skills"><i class='bx bx-code-alt'></i> Skill</a>
-                <a href="#projects"><i class='bx bx-menu-alt-right'></i> Project</a>
-                <a href="#contact"><i class='bx bx-mail-send'></i> Contact</a>
-            </nav>
-            
-    </header>
+  <!-- Sticky Top Navigation Bar -->
+  <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-[#0b0f0d]/85 border-b border-[#1f2924] no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Mark -->
+      <a
+        href="#"
+        class="font-display text-xl font-extrabold tracking-tight text-white flex items-center gap-1.5 hover:opacity-90 transition shrink-0"
+      >
+        <span>Medula</span><span class="text-emerald-400">.</span>
+      </a>
 
-    <section class="home" id="home">
-        <div class="home-img">
-            <img src="./images/IMG_0391.heic">
+      <!-- Quick Section Anchors (Desktop & Tablet) -->
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-7 text-sm text-zinc-400">
+        <a href="#about" data-i18n="nav_about" class="hover:text-white transition-colors py-1">About</a>
+        <a href="#skills" data-i18n="nav_skills" class="hover:text-white transition-colors py-1">Skills</a>
+        <a href="#projects" data-i18n="nav_projects" class="hover:text-white transition-colors py-1">Projects</a>
+        <a href="#contact" data-i18n="nav_contact" class="hover:text-white transition-colors py-1">Contact</a>
+      </nav>
+
+      <!-- Right Controls: Language Switcher + Print/Save CV -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <!-- Language Switcher (EN / RU / KA) -->
+        <div
+          role="group"
+          aria-label="Language Switcher"
+          class="inline-flex items-center bg-[#111714] border border-[#1f2924] rounded-lg p-0.5 text-xs font-mono"
+        >
+          <button
+            type="button"
+            data-lang="en"
+            class="lang-btn px-2.5 py-1.5 rounded-md font-medium transition cursor-pointer bg-emerald-500/15 text-emerald-300 border border-emerald-500/30"
+          >
+            EN
+          </button>
+          <button
+            type="button"
+            data-lang="ru"
+            class="lang-btn px-2.5 py-1.5 rounded-md font-medium transition cursor-pointer text-zinc-400 hover:text-white border border-transparent"
+          >
+            RU
+          </button>
+          <button
+            type="button"
+            data-lang="ka"
+            class="lang-btn px-2.5 py-1.5 rounded-md font-medium transition cursor-pointer text-zinc-400 hover:text-white border border-transparent"
+          >
+            KA
+          </button>
         </div>
-        <div class="home-content">
-            <h1>Hello <span>there</span></h1>
-            <h3 class="text-animation">
-                I'm a <span></span>
-            </h3>
-            <p>I have more then year of experience in Front-End and Web Development.<br> Here is my portfolio showcasing some of my projects.</p>
-            <div class="social-icon">
-                <a href="https://www.linkedin.com/in/iurka-medulashvili-17a93927b/" target="_blank"><i class='bx bxl-linkedin-square'></i></a>
-                <a href="https://github.com/imedula" target="_blank"><i class='bx bxl-github'></i></a>
-                <a href="https://www.instagram.com/i_medulashvili?igsh=MTN5a2tqOXA3cG1ucw%3D%3D&utm_source=qr" target="_blank"><i class='bx bxl-instagram'></i></a>
-            </div>
-            <div class="pdf-file"></div>
-                <button onclick="downloadPDF()" class="button">
-                    <span class="button-content">Download PDF</span>
-                </button>
-            </div>
+
+        <!-- Print / Save CV Button -->
+        <button
+          type="button"
+          id="print-cv-btn"
+          class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-[#111714] hover:bg-[#161f1b] text-zinc-200 border border-[#1f2924] hover:border-emerald-500/40 transition cursor-pointer"
+          title="Print or Save CV as PDF"
+        >
+          <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z" />
+          </svg>
+          <span data-i18n="btn_print_cv" class="hidden sm:inline">Print / Save CV</span>
+          <span data-i18n="btn_cv_short" class="sm:hidden">CV</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Compact Mobile Anchor Bar -->
+    <div class="flex md:hidden items-center justify-around border-t border-[#1f2924]/70 bg-[#0b0f0d]/95 px-2 py-1.5 text-xs text-zinc-400">
+      <a href="#about" data-i18n="nav_about" class="px-2.5 py-1 rounded hover:text-white">About</a>
+      <a href="#skills" data-i18n="nav_skills" class="px-2.5 py-1 rounded hover:text-white">Skills</a>
+      <a href="#projects" data-i18n="nav_projects" class="px-2.5 py-1 rounded hover:text-white">Projects</a>
+      <a href="#contact" data-i18n="nav_contact" class="px-2.5 py-1 rounded hover:text-white">Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO SECTION -->
+    <section class="relative overflow-hidden bg-grid-subtle border-b border-[#1f2924]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-20 sm:pt-24 sm:pb-28">
+        <div class="max-w-3xl">
+          <!-- Status Indicator Badge -->
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#111714] border border-[#1f2924] text-xs font-mono text-zinc-300 mb-7">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+            </span>
+            <span data-i18n="hero_status">Available for Front-End & Full-Stack Opportunities</span>
+          </div>
+
+          <!-- Name & Role Tag -->
+          <p class="font-mono text-sm text-emerald-400 mb-3">
+            Iuri Medulashvili — <span data-i18n="hero_role_tag">Front-End & Full-Stack Developer</span>
+          </p>
+
+          <!-- Bold Minimalist Headline -->
+          <h1 data-i18n="hero_headline" class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.08] mb-6">
+            Clean interfaces & dependable web systems built with precision.
+          </h1>
+
+          <!-- Concise Value Proposition -->
+          <p data-i18n="hero_subheadline" class="text-base sm:text-lg text-zinc-400 leading-relaxed max-w-2xl mb-8">
+            Front-end and web developer crafting responsive React applications and full-stack solutions with structured problem-solving shaped by experience in finance, risk management, and medicine.
+          </p>
+
+          <!-- Core Stack Pills -->
+          <div class="flex flex-wrap gap-2 mb-9">
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-[#111714] text-zinc-300 border border-[#1f2924]">HTML5</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-[#111714] text-zinc-300 border border-[#1f2924]">CSS3</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-[#111714] text-zinc-300 border border-[#1f2924]">JavaScript</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-[#111714] text-emerald-300 border border-emerald-500/25">TypeScript</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-[#111714] text-emerald-300 border border-emerald-500/25">React</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-[#111714] text-zinc-300 border border-[#1f2924]">Node.js</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-[#111714] text-zinc-300 border border-[#1f2924]">Express</span>
+            <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-[#111714] text-zinc-300 border border-[#1f2924]">MongoDB</span>
+          </div>
+
+          <!-- Quick Action Buttons -->
+          <div class="flex flex-wrap items-center gap-3.5 no-print">
+            <a
+              href="#projects"
+              class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-emerald-500 hover:bg-emerald-400 text-zinc-950 transition shadow-lg shadow-emerald-500/10"
+            >
+              <span data-i18n="cta_projects">View Projects</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </a>
+
+            <a
+              href="#contact"
+              class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-[#111714] hover:bg-[#161f1b] text-white border border-[#1f2924] hover:border-zinc-700 transition"
+            >
+              <span data-i18n="cta_contact">Contact Me</span>
+            </a>
+
+            <button
+              type="button"
+              id="hero-print-cv-btn"
+              class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-medium text-zinc-300 hover:text-emerald-300 bg-transparent hover:bg-[#111714] border border-transparent hover:border-[#1f2924] transition cursor-pointer"
+            >
+              <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              <span data-i18n="cta_cv">Download / Print CV</span>
+            </button>
+          </div>
         </div>
+      </div>
     </section>
 
-    <section class="about" id="about">
-        <div class="about-content">
-            <h2 class="heading">About <span>Me</span></h2>
-            <h3 class="text-animation">
-                <span></span>
-            </h3>
-            <p id="about-text">
-                I have a solid foundation in front-end development, including HTML, CSS, and JavaScript frameworks like React. In addition to these, I've worked with Material UI and Bootstarp for building responsive and dynamic UIs. I also have experience in backend technologies like Express and MongoDB.<span id="dots">..</span><span id="more"><br>
-                Currentliy i'm a Frontend developer, my background in the financial sector, particularly in dealing with problematic assets and litigation, can be valuable in the IT industry, especially as IT technology is increasingly being applied in finance and asset management. This experience may provide insights into regulatory compliance, risk management, and the legal aspects of  applications, which are essential considerations in many projects.My knowledge of JavaScript is also advantageous, as it's a commonly used language in development.
-                Additionally, my background in medicine, while not directly related to IT, demonstrates my ability to learn complex subjects and problem-solve, which are valuable skills in any field.</span>
-                </p>
-                <button onclick="myFunction()" class="btn" id="myBtn">Read more</button>
+    <!-- 2. ABOUT & BACKGROUND SECTION -->
+    <section id="about" class="py-20 sm:py-24 border-b border-[#1f2924] print-break-inside-avoid">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-12">
+          <p class="font-mono text-xs uppercase tracking-widest text-emerald-400 mb-2" data-i18n="about_kicker">01 / About & Background</p>
+          <h2 data-i18n="about_title" class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white">
+            Engineering clarity from analytical foundations.
+          </h2>
         </div>
-        <div class="about-img">
-            <img src="./images/programmer.jpg" alt="">
-        </div>
-    </section>
 
-    <section class="skills" id="skills">
-        <h2 class="heading">Skills</h2>
-        <div class="skill-icon">
-            <ul>
-                <li><i class='bx bxl-html5'></i>HTML</li>
-                <li><i class='bx bxl-css3' ></i>CSS</li>
-                <li><i class='bx bxl-javascript'></i>JS</li>
-                <li><i class='bx bxl-typescript'></i>Typescript</li>
-                <li><i class='bx bxl-react' ></i>React.js</li>
-                <li><i class='bx bxl-nodejs'></i>Node.js</li>
-                <li>MongoDB</li>
-                <li>Express.js</li>
-                <li><i class='bx bxl-bootstrap'></i>BOOTSTRAP</li>
-                <li>Material UI</li>
-                <li><i class='bx bxl-git'></i>Git</li>
-                <li><i class='bx bxl-github'></i>GitHub</li>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Left Column: Web Development Craft -->
+          <div class="lg:col-span-7 bg-[#111714] border border-[#1f2924] rounded-2xl p-6 sm:p-8 print-card">
+            <div class="inline-flex items-center gap-2 text-xs font-mono text-emerald-400 mb-4">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              <span data-i18n="about_col1_label">WEB DEVELOPMENT</span>
+            </div>
+            <h3 data-i18n="about_col1_heading" class="font-display text-xl sm:text-2xl font-bold text-white mb-4">
+              Front-End & Full-Stack Execution
+            </h3>
+            <div class="space-y-4 text-zinc-400 text-sm sm:text-base leading-relaxed">
+              <p data-i18n="about_p1">
+                I am Iuri Medulashvili (Medula), a Front-End and Web Developer focused on turning complex workflows into intuitive, responsive, and maintainable interfaces. I work across modern JavaScript and TypeScript ecosystems—building component-driven UIs with React and connecting them to RESTful services with Node.js, Express, and MongoDB.
+              </p>
+              <p data-i18n="about_p2">
+                Whether structuring application state, integrating external APIs, or refining layout responsiveness and accessibility, I prioritize clean code structure, predictable behavior, and fast everyday usability.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right Column: Cross-Disciplinary Background -->
+          <div class="lg:col-span-5 bg-[#111714] border border-[#1f2924] rounded-2xl p-6 sm:p-8 print-card">
+            <div class="inline-flex items-center gap-2 text-xs font-mono text-emerald-400 mb-4">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              <span data-i18n="about_col2_label">DOMAIN PERSPECTIVE</span>
+            </div>
+            <h3 data-i18n="about_col2_heading" class="font-display text-xl sm:text-2xl font-bold text-white mb-4">
+              Finance, Risk & Medicine
+            </h3>
+            <p data-i18n="about_p3" class="text-zinc-400 text-sm sm:text-base leading-relaxed mb-6">
+              Prior to focusing on web engineering, my background spanned the financial sector—covering problematic assets, litigation, compliance, and risk management—as well as medicine. Those environments train rigorous attention to detail, edge-case anticipation, and structured decision-making under pressure.
+            </p>
+
+            <ul class="space-y-3 border-t border-[#1f2924] pt-5 text-sm text-zinc-300">
+              <li class="flex items-start gap-3">
+                <span class="text-emerald-400 font-mono mt-0.5">→</span>
+                <span data-i18n="about_pt1">Risk & compliance mindset applied to validation and error handling</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-emerald-400 font-mono mt-0.5">→</span>
+                <span data-i18n="about_pt2">Systematic root-cause analysis when debugging state and APIs</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-emerald-400 font-mono mt-0.5">→</span>
+                <span data-i18n="about_pt3">Clear communication across technical and non-technical stakeholders</span>
+              </li>
             </ul>
+          </div>
         </div>
+      </div>
     </section>
 
-    <section class="tools">
-        <h2 class="heading">Usage Tools</h2>
-        <ul>
-            <li><i class='bx bxl-apple'></i>macOS</li>
-            <li><i class='bx bxl-visual-studio'></i>VS code</li>
-        </ul>
+    <!-- 3. SKILLS & TOOLS SECTION -->
+    <section id="skills" class="py-20 sm:py-24 border-b border-[#1f2924] print-break-inside-avoid">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-widest text-emerald-400 mb-2" data-i18n="skills_kicker">02 / Skills & Tooling</p>
+            <h2 data-i18n="skills_title" class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white">
+              Focused stack for modern web apps.
+            </h2>
+          </div>
+
+          <!-- Interactive Category Filter Tabs -->
+          <div
+            role="tablist"
+            aria-label="Skill Categories"
+            class="inline-flex flex-wrap gap-1.5 bg-[#111714] border border-[#1f2924] p-1.5 rounded-xl no-print"
+          >
+            <button
+              type="button"
+              role="tab"
+              data-skill-filter="all"
+              aria-selected="true"
+              class="skill-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-mono font-medium transition cursor-pointer bg-emerald-500 text-zinc-950"
+            >
+              <span data-i18n="skill_tab_all">All</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              data-skill-filter="frontend"
+              aria-selected="false"
+              class="skill-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-mono font-medium transition cursor-pointer text-zinc-400 hover:text-white"
+            >
+              <span data-i18n="skill_tab_frontend">Frontend</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              data-skill-filter="backend"
+              aria-selected="false"
+              class="skill-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-mono font-medium transition cursor-pointer text-zinc-400 hover:text-white"
+            >
+              <span data-i18n="skill_tab_backend">Backend & Data</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              data-skill-filter="tooling"
+              aria-selected="false"
+              class="skill-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-mono font-medium transition cursor-pointer text-zinc-400 hover:text-white"
+            >
+              <span data-i18n="skill_tab_tooling">UI & Tooling</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Skill Matrix Grid (Populated & Filtered Dynamically) -->
+        <div id="skills-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+      </div>
     </section>
 
-    <section class="projects" id="projects">
-        <h2 class="heading">Projects</h2>
-        <div class="projects-container">
-            <div class="project-box">
-                <div class="project-info">
-                    <div class="image-container">
-                      <img src="./images/Screenshot 2024-09-20 at 19.04.34.png" onclick="zoomImage(this)">
-                    </div>
-                    <div class="text-container">  
-                        <h4>Online Food Ordering System</h4>
-                    <p>The Online Food Ordering System is a full-stack web application designed to facilitate the ordering and delivery of food from local restaurants. The platform allows users to browse available food items, add items to a cart, proceed to checkout, and make payments securely. It is designed to offer a seamless and intuitive experience for both users and restaurant owners...</p></div>
-                </div>
-            </div>
+    <!-- 4. PROJECTS SHOWCASE SECTION -->
+    <section id="projects" class="py-20 sm:py-24 border-b border-[#1f2924]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-widest text-emerald-400 mb-2" data-i18n="projects_kicker">03 / Selected Projects</p>
+            <h2 data-i18n="projects_title" class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white">
+              Practical applications & interactive builds.
+            </h2>
+          </div>
 
-            <div class="project-box">
-                <div class="project-info">
-                    <div class="image-container">
-                      <img src="./images/Screenshot card.png" onclick="zoomImage(this)">
-                    </div>
-                    <div class="text-container">  
-                        <h4>Fortune</h4>
-                    <p>This project creates a web page where users guess whether the next card drawn will be higher or lower than the current card. It displays a card image and updates the time dynamically.</p></div>
-                </div>
-            </div>
+          <!-- Project Category Filter Tabs -->
+          <div
+            role="tablist"
+            aria-label="Project Categories"
+            class="inline-flex flex-wrap gap-1.5 bg-[#111714] border border-[#1f2924] p-1.5 rounded-xl self-start lg:self-auto no-print"
+          >
+            <button
+              type="button"
+              role="tab"
+              data-project-filter="all"
+              aria-selected="true"
+              class="project-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-mono font-medium transition cursor-pointer bg-emerald-500 text-zinc-950"
+            >
+              <span data-i18n="proj_tab_all">All</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              data-project-filter="fullstack-react"
+              aria-selected="false"
+              class="project-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-mono font-medium transition cursor-pointer text-zinc-400 hover:text-white"
+            >
+              <span data-i18n="proj_tab_fullstack">Full-Stack & React</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              data-project-filter="api-interactive"
+              aria-selected="false"
+              class="project-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-mono font-medium transition cursor-pointer text-zinc-400 hover:text-white"
+            >
+              <span data-i18n="proj_tab_api">API & Interactive Apps</span>
+            </button>
+          </div>
+        </div>
 
-            <div class="projects-container">
-                <div class="project-box">
-                    <div class="project-info">
-                        <div class="image-container">
-                          <img src="./images/tasklist.png" onclick="zoomImage(this)">
-                        </div>
-                        <div class="text-container">  
-                            <h4>React ToDo List Manager</h4>
-                        <p>Create a ToDo List application using React that allows users to manage their tasks efficiently. Users can add new tasks, mark tasks as completed, edit existing tasks, and delete tasks they no longer need. The application leverages React's state management to dynamically update the user interface as tasks are added or modified. Routing is implemented to facilitate navigation between different sections of the application, providing a seamless user experience.</p></div>
-                    </div>
-                </div>
-
-                <div class="project-box">
-                <div class="project-info">
-                    <div class="image-container">
-                      <img src="./images/weatherapp screenshoot.png" onclick="zoomImage(this)">
-                    </div>
-                    <div class="text-container">  
-                        <h4>Weather app</h4>
-                    <p>This project is a React-based weather application that leverages the OpenWeather API to provide real-time weather data for any entered location. The application is designed with a clean and simple user interface, making it easy for users to check the weather and time zone information for their desired location.</p>
-                </div>
-                </div>
-            </div>
-            </div>
+        <!-- Projects Cards Grid -->
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+      </div>
     </section>
 
-    <section class="contact" id="contact">
-        <h2 class="heading">Contact <span>Me</span></h2>
-        <div class="social-icon">
-            <a href="https://www.linkedin.com/in/iurka-medulashvili-17a93927b/" target="_blank"><i class='bx bxl-linkedin-square'></i></a>
-            <a href="https://github.com/medulamedula" target="_blank"><i class='bx bxl-github'></i></a>
-            <a href="https://www.instagram.com/i_medulashvili?igsh=MTN5a2tqOXA3cG1ucw%3D%3D&utm_source=qr" target="_blank"><i class='bx bxl-instagram'></i></a>
-            <div class="pdf-file">
-                <button onclick="downloadPDF()" class="button">
-                    <span class="button-content">Download PDF</span>
+    <!-- 5. FUNCTIONAL CONTACT SECTION -->
+    <section id="contact" class="py-20 sm:py-24 no-print">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-12">
+          <p class="font-mono text-xs uppercase tracking-widest text-emerald-400 mb-2" data-i18n="contact_kicker">04 / Contact</p>
+          <h2 data-i18n="contact_title" class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white">
+            Let’s build something reliable.
+          </h2>
+          <p data-i18n="contact_subtitle" class="text-zinc-400 text-sm sm:text-base mt-3 max-w-2xl">
+            Open to front-end, full-stack web development roles, and collaborative projects. Reach out directly via email or send a message below.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Direct Contact & Quick Helpers -->
+          <div class="lg:col-span-5 space-y-5">
+            <div class="bg-[#111714] border border-[#1f2924] rounded-2xl p-6">
+              <p class="text-xs font-mono uppercase tracking-wider text-zinc-400 mb-2" data-i18n="contact_email_label">Direct Email</p>
+              <div class="flex items-center justify-between gap-3 flex-wrap">
+                <a
+                  href="mailto:iuri.medulashvili@example.com"
+                  id="email-display"
+                  class="font-mono text-sm sm:text-base text-white hover:text-emerald-400 transition break-all"
+                >
+                  iuri.medulashvili@example.com
+                </a>
+                <button
+                  type="button"
+                  id="copy-email-btn"
+                  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono bg-[#161f1b] hover:bg-emerald-500/15 text-emerald-300 border border-[#2b3a33] hover:border-emerald-500/40 transition cursor-pointer"
+                >
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                  </svg>
+                  <span data-i18n="btn_copy">Copy</span>
                 </button>
+              </div>
             </div>
+
+            <div class="bg-[#111714] border border-[#1f2924] rounded-2xl p-6 space-y-4">
+              <div class="flex items-center justify-between text-sm">
+                <span class="text-zinc-400" data-i18n="contact_handle_label">Developer Handle</span>
+                <span class="font-mono text-zinc-200">@medula (Iuri Medulashvili)</span>
+              </div>
+              <div class="flex items-center justify-between text-sm border-t border-[#1f2924] pt-4">
+                <span class="text-zinc-400" data-i18n="contact_portfolio_label">Original Archive</span>
+                <a
+                  href="https://imedula.github.io/portfolio/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="font-mono text-emerald-400 hover:underline truncate max-w-[200px]"
+                >
+                  imedula.github.io/portfolio
+                </a>
+              </div>
+              <div class="flex items-center justify-between text-sm border-t border-[#1f2924] pt-4">
+                <span class="text-zinc-400" data-i18n="contact_response_label">Response Time</span>
+                <span class="font-mono text-zinc-200" data-i18n="contact_response_val">Within 24 hours</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Contact Form -->
+          <div class="lg:col-span-7 bg-[#111714] border border-[#1f2924] rounded-2xl p-6 sm:p-8">
+            <form id="contact-form" novalidate class="space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="sender-name" data-i18n="form_name" class="block text-xs font-mono uppercase tracking-wider text-zinc-300 mb-2">
+                    Your Name *
+                  </label>
+                  <input
+                    type="text"
+                    id="sender-name"
+                    name="name"
+                    placeholder="Alex Mercer"
+                    class="w-full px-4 py-2.5 rounded-xl bg-[#0b0f0d] border border-[#1f2924] focus:border-emerald-500 focus:outline-none text-sm text-white placeholder-zinc-600 transition"
+                  />
+                  <p id="error-name" class="hidden text-xs text-rose-400 mt-1.5"></p>
+                </div>
+
+                <div>
+                  <label for="sender-email" data-i18n="form_email" class="block text-xs font-mono uppercase tracking-wider text-zinc-300 mb-2">
+                    Email Address *
+                  </label>
+                  <input
+                    type="email"
+                    id="sender-email"
+                    name="email"
+                    placeholder="alex@company.com"
+                    class="w-full px-4 py-2.5 rounded-xl bg-[#0b0f0d] border border-[#1f2924] focus:border-emerald-500 focus:outline-none text-sm text-white placeholder-zinc-600 transition"
+                  />
+                  <p id="error-email" class="hidden text-xs text-rose-400 mt-1.5"></p>
+                </div>
+              </div>
+
+              <div>
+                <label for="sender-topic" data-i18n="form_topic" class="block text-xs font-mono uppercase tracking-wider text-zinc-300 mb-2">
+                  Inquiry Type
+                </label>
+                <select
+                  id="sender-topic"
+                  name="topic"
+                  class="w-full px-4 py-2.5 rounded-xl bg-[#0b0f0d] border border-[#1f2924] focus:border-emerald-500 focus:outline-none text-sm text-white transition cursor-pointer"
+                >
+                  <option value="Front-End / Full-Stack Role">Front-End / Full-Stack Role</option>
+                  <option value="Web Application Build">Web Application Build</option>
+                  <option value="UI & React Consulting">UI & React Consulting</option>
+                  <option value="General Inquiry">General Inquiry</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="sender-message" data-i18n="form_message" class="block text-xs font-mono uppercase tracking-wider text-zinc-300 mb-2">
+                  Message *
+                </label>
+                <textarea
+                  id="sender-message"
+                  name="message"
+                  rows="4"
+                  placeholder="Tell me about the role, project scope, or timeline..."
+                  class="w-full px-4 py-2.5 rounded-xl bg-[#0b0f0d] border border-[#1f2924] focus:border-emerald-500 focus:outline-none text-sm text-white placeholder-zinc-600 transition resize-y"
+                ></textarea>
+                <p id="error-message" class="hidden text-xs text-rose-400 mt-1.5"></p>
+              </div>
+
+              <button
+                type="submit"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold bg-emerald-500 hover:bg-emerald-400 text-zinc-950 transition cursor-pointer"
+              >
+                <span data-i18n="form_submit">Send Message</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                </svg>
+              </button>
+            </form>
+
+            <!-- Instant Confirmation State with Summary -->
+            <div id="contact-confirmation" class="hidden bg-[#0b0f0d] border border-emerald-500/30 rounded-xl p-6">
+              <div class="flex items-start gap-3.5">
+                <div class="w-8 h-8 rounded-full bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center text-emerald-400 shrink-0 mt-0.5">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <h3 data-i18n="confirm_title" class="font-display text-lg font-bold text-white">Message Queued & Confirmed</h3>
+                  <p data-i18n="confirm_desc" class="text-sm text-zinc-400 mt-1">
+                    Thank you for reaching out. Here is a summary of your inquiry:
+                  </p>
+                  <div id="confirmation-summary" class="mt-4 p-4 rounded-lg bg-[#111714] border border-[#1f2924] text-xs font-mono text-zinc-300 space-y-1.5 break-words"></div>
+                  <button
+                    type="button"
+                    id="reset-contact-btn"
+                    class="mt-4 inline-flex items-center gap-1.5 text-xs font-mono text-emerald-400 hover:text-emerald-300 cursor-pointer"
+                  >
+                    <span data-i18n="confirm_again">Send another message</span> →
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
+      </div>
     </section>
+  </main>
 
-    <footer class="footer">
-        <ul class="list">
-            <li>
-                <a href="#home">FAQ</a>
-            </li>
-            <li>
-                <a href="#about">About Me</a>
-            </li>
-            <li>
-                <a href="#projects">Projects</a>
-            </li>
-            <li>
-                <a href="#contact">Contact</a>
-            </li>
-        </ul>
-        <p class="copyright">
-            © Iuri Medulashvili | All Rights Reserved
-        </p>
-    </footer>
+  <!-- Minimalist Footer -->
+  <footer class="border-t border-[#1f2924] py-8 bg-[#0b0f0d]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-zinc-500">
+      <div class="flex items-center gap-2">
+        <span class="text-zinc-300 font-semibold">Medula.</span>
+        <span>—</span>
+        <span>Iuri Medulashvili</span>
+      </div>
+      <div data-i18n="footer_note">Built with clean semantic structure, React-ready patterns & minimalist dark UI.</div>
+    </div>
+  </footer>
 
+  <!-- PROJECT DETAIL & INTERACTIVE MINI-PREVIEW MODAL -->
+  <div
+    id="project-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-sm no-print"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-project-title"
+  >
+    <div
+      id="project-modal-card"
+      class="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-[#111714] border border-[#2b3a33] rounded-2xl shadow-2xl p-5 sm:p-7"
+    >
+      <!-- Modal Header -->
+      <div class="flex items-start justify-between gap-4 pb-4 border-b border-[#1f2924]">
+        <div>
+          <span id="modal-project-category" class="font-mono text-xs text-emerald-400 uppercase tracking-wider"></span>
+          <h3 id="modal-project-title" class="font-display text-2xl font-bold text-white mt-1"></h3>
+        </div>
+        <button
+          type="button"
+          id="close-modal-btn"
+          aria-label="Close project details"
+          class="p-2 rounded-lg bg-[#161f1b] hover:bg-[#1f2924] text-zinc-400 hover:text-white border border-[#1f2924] transition cursor-pointer"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
 
-    <script src="script.js"></script>
+      <!-- Modal Body -->
+      <div class="mt-5 space-y-6">
+        <p id="modal-project-summary" class="text-sm sm:text-base text-zinc-300 leading-relaxed"></p>
+
+        <!-- Tech Stack Pills -->
+        <div>
+          <h4 class="text-xs font-mono uppercase tracking-wider text-zinc-400 mb-2.5" data-i18n="modal_stack_label">Tech Stack</h4>
+          <div id="modal-project-stack" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Architecture Notes & Key Features -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-[#0b0f0d] border border-[#1f2924] rounded-xl p-4">
+            <h4 class="text-xs font-mono uppercase tracking-wider text-emerald-400 mb-2" data-i18n="modal_arch_label">Architecture Notes</h4>
+            <p id="modal-project-arch" class="text-xs sm:text-sm text-zinc-400 leading-relaxed"></p>
+          </div>
+          <div class="bg-[#0b0f0d] border border-[#1f2924] rounded-xl p-4">
+            <h4 class="text-xs font-mono uppercase tracking-wider text-emerald-400 mb-2" data-i18n="modal_features_label">Key Features</h4>
+            <ul id="modal-project-features" class="space-y-1.5 text-xs sm:text-sm text-zinc-300"></ul>
+          </div>
+        </div>
+
+        <!-- Interactive Mini-Preview Sandbox -->
+        <div class="bg-[#0b0f0d] border border-emerald-500/25 rounded-xl p-4 sm:p-5">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-emerald-400">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span data-i18n="modal_preview_label">Interactive Mini-Preview</span>
+            </span>
+            <span class="text-[11px] font-mono text-zinc-500" data-i18n="modal_live_state">Live Local State</span>
+          </div>
+          <div id="modal-interactive-sandbox"></div>
+        </div>
+
+        <!-- Links Row (Live Demo & Repo Placeholders) -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#1f2924]">
+          <div class="flex flex-wrap items-center gap-3">
+            <a
+              id="modal-demo-link"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-500 hover:bg-emerald-400 text-zinc-950 transition"
+            >
+              <span data-i18n="modal_live_demo">Live Demo</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+            </a>
+            <a
+              id="modal-repo-link"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-[#161f1b] hover:bg-[#1f2924] text-zinc-200 border border-[#2b3a33] transition"
+            >
+              <span data-i18n="modal_repo">GitHub Repo</span>
+            </a>
+          </div>
+
+          <button
+            type="button"
+            id="modal-done-btn"
+            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-zinc-400 hover:text-white transition cursor-pointer"
+            data-i18n="modal_close"
+          >
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- APPLICATION SCRIPT -->
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. MULTILINGUAL TRANSLATION DICTIONARY (EN / RU / KA)
+      // =========================================================================
+      const TRANSLATIONS = {
+        en: {
+          nav_about: 'About',
+          nav_skills: 'Skills',
+          nav_projects: 'Projects',
+          nav_contact: 'Contact',
+          btn_print_cv: 'Print / Save CV',
+          btn_cv_short: 'CV',
+          hero_status: 'Available for Front-End & Full-Stack Opportunities',
+          hero_role_tag: 'Front-End & Full-Stack Developer',
+          hero_headline: 'Clean interfaces & dependable web systems built with precision.',
+          hero_subheadline:
+            'Front-end and web developer crafting responsive React applications and full-stack solutions with structured problem-solving shaped by experience in finance, risk management, and medicine.',
+          cta_projects: 'View Projects',
+          cta_contact: 'Contact Me',
+          cta_cv: 'Download / Print CV',
+          about_kicker: '01 / About & Background',
+          about_title: 'Engineering clarity from analytical foundations.',
+          about_col1_label: 'WEB DEVELOPMENT',
+          about_col1_heading: 'Front-End & Full-Stack Execution',
+          about_p1:
+            'I am Iuri Medulashvili (Medula), a Front-End and Web Developer focused on turning complex workflows into intuitive, responsive, and maintainable interfaces. I work across modern JavaScript and TypeScript ecosystems—building component-driven UIs with React and connecting them to RESTful services with Node.js, Express, and MongoDB.',
+          about_p2:
+            'Whether structuring application state, integrating external APIs, or refining layout responsiveness and accessibility, I prioritize clean code structure, predictable behavior, and fast everyday usability.',
+          about_col2_label: 'DOMAIN PERSPECTIVE',
+          about_col2_heading: 'Finance, Risk & Medicine',
+          about_p3:
+            'Prior to focusing on web engineering, my background spanned the financial sector—covering problematic assets, litigation, compliance, and risk management—as well as medicine. Those environments train rigorous attention to detail, edge-case anticipation, and structured decision-making under pressure.',
+          about_pt1: 'Risk & compliance mindset applied to validation and error handling',
+          about_pt2: 'Systematic root-cause analysis when debugging state and APIs',
+          about_pt3: 'Clear communication across technical and non-technical stakeholders',
+          skills_kicker: '02 / Skills & Tooling',
+          skills_title: 'Focused stack for modern web apps.',
+          skill_tab_all: 'All',
+          skill_tab_frontend: 'Frontend',
+          skill_tab_backend: 'Backend & Data',
+          skill_tab_tooling: 'UI & Tooling',
+          projects_kicker: '03 / Selected Projects',
+          projects_title: 'Practical applications & interactive builds.',
+          proj_tab_all: 'All',
+          proj_tab_fullstack: 'Full-Stack & React',
+          proj_tab_api: 'API & Interactive Apps',
+          proj_details_btn: 'Details & Preview',
+          contact_kicker: '04 / Contact',
+          contact_title: 'Let’s build something reliable.',
+          contact_subtitle:
+            'Open to front-end, full-stack web development roles, and collaborative projects. Reach out directly via email or send a message below.',
+          contact_email_label: 'Direct Email',
+          btn_copy: 'Copy',
+          contact_handle_label: 'Developer Handle',
+          contact_portfolio_label: 'Original Archive',
+          contact_response_label: 'Response Time',
+          contact_response_val: 'Within 24 hours',
+          form_name: 'Your Name *',
+          form_email: 'Email Address *',
+          form_topic: 'Inquiry Type',
+          form_message: 'Message *',
+          form_submit: 'Send Message',
+          confirm_title: 'Message Queued & Confirmed',
+          confirm_desc: 'Thank you for reaching out. Here is a summary of your inquiry:',
+          confirm_again: 'Send another message',
+          footer_note: 'Built with clean semantic structure, React-ready patterns & minimalist dark UI.',
+          modal_stack_label: 'Tech Stack',
+          modal_arch_label: 'Architecture Notes',
+          modal_features_label: 'Key Features',
+          modal_preview_label: 'Interactive Mini-Preview',
+          modal_live_state: 'Live Local State',
+          modal_live_demo: 'Live Demo',
+          modal_repo: 'GitHub Repo',
+          modal_close: 'Close',
+          toast_copied: 'Email address copied to clipboard.',
+          toast_sent: 'Message validated and prepared.',
+          err_name: 'Please enter your name.',
+          err_email: 'Please enter a valid email address.',
+          err_message: 'Please enter a short message (at least 10 characters).',
+        },
+        ru: {
+          nav_about: 'Обо мне',
+          nav_skills: 'Навыки',
+          nav_projects: 'Проекты',
+          nav_contact: 'Контакты',
+          btn_print_cv: 'Печать / Сохранить CV',
+          btn_cv_short: 'CV',
+          hero_status: 'Открыт к предложениям: Front-End и Full-Stack',
+          hero_role_tag: 'Front-End & Full-Stack разработчик',
+          hero_headline: 'Чистые интерфейсы и надёжные веб-системы с вниманием к деталям.',
+          hero_subheadline:
+            'Front-end и веб-разработчик: создаю адаптивные приложения на React и full-stack решения, опираясь на аналитическое мышление из сфер финансов, управления рисками и медицины.',
+          cta_projects: 'Смотреть проекты',
+          cta_contact: 'Связаться',
+          cta_cv: 'Скачать / Печать CV',
+          about_kicker: '01 / О себе и бэкграунд',
+          about_title: 'Инженерная ясность на аналитической базе.',
+          about_col1_label: 'ВЕБ-РАЗРАБОТКА',
+          about_col1_heading: 'Front-End и Full-Stack реализация',
+          about_p1:
+            'Я — Иури Медулашвили (Medula), Front-End и веб-разработчик. Превращаю сложные пользовательские сценарии в понятные, отзывчивые и поддерживаемые интерфейсы на JavaScript, TypeScript и React с интеграцией Node.js, Express и MongoDB.',
+          about_p2:
+            'При проектировании состояния, работе с API и настройке адаптивности я делаю ставку на чистую архитектуру, предсказуемое поведение и удобство в повседневной работе.',
+          about_col2_label: 'МЕЖДИСЦИПЛИНАРНЫЙ ОПЫТ',
+          about_col2_heading: 'Финансы, риски и медицина',
+          about_p3:
+            'До перехода в веб-разработку мой опыт охватывал финансовый сектор (проблемные активы, судебная работа, комплаенс и риск-менеджмент), а также медицину. Этот опыт развивает точность, учёт пограничных случаев и системный подход.',
+          about_pt1: 'Подход к валидации и обработке ошибок с фокусом на риски и комплаенс',
+          about_pt2: 'Системный поиск первопричин при отладке состояния и API',
+          about_pt3: 'Чёткая коммуникация с техническими и бизнес-командами',
+          skills_kicker: '02 / Навыки и инструменты',
+          skills_title: 'Сфокусированный стек для современных веб-приложений.',
+          skill_tab_all: 'Все',
+          skill_tab_frontend: 'Frontend',
+          skill_tab_backend: 'Backend и БД',
+          skill_tab_tooling: 'UI и инструменты',
+          projects_kicker: '03 / Избранные проекты',
+          projects_title: 'Практические приложения и интерактивные модули.',
+          proj_tab_all: 'Все',
+          proj_tab_fullstack: 'Full-Stack и React',
+          proj_tab_api: 'API и интерактив',
+          proj_details_btn: 'Детали и превью',
+          contact_kicker: '04 / Контакты',
+          contact_title: 'Создадим надёжный продукт.',
+          contact_subtitle:
+            'Рассматриваю вакансии Front-End / Full-Stack разработчика и проектные задачи. Напишите напрямую на почту или отправьте форму ниже.',
+          contact_email_label: 'Прямой Email',
+          btn_copy: 'Копировать',
+          contact_handle_label: 'Ник разработчика',
+          contact_portfolio_label: 'Предыдущий архив',
+          contact_response_label: 'Время ответа',
+          contact_response_val: 'До 24 часов',
+          form_name: 'Ваше имя *',
+          form_email: 'Email *',
+          form_topic: 'Тема обращения',
+          form_message: 'Сообщение *',
+          form_submit: 'Отправить сообщение',
+          confirm_title: 'Сообщение подтверждено',
+          confirm_desc: 'Спасибо за обращение. Сводка вашей заявки:',
+          confirm_again: 'Отправить ещё одно сообщение',
+          footer_note: 'Минималистичный тёмный интерфейс, семантическая структура и React-подход.',
+          modal_stack_label: 'Технологический стек',
+          modal_arch_label: 'Архитектурные заметки',
+          modal_features_label: 'Ключевые возможности',
+          modal_preview_label: 'Интерактивное мини-превью',
+          modal_live_state: 'Локальное состояние',
+          modal_live_demo: 'Live Demo',
+          modal_repo: 'GitHub Репозиторий',
+          modal_close: 'Закрыть',
+          toast_copied: 'Email скопирован в буфер обмена.',
+          toast_sent: 'Форма проверена и отправлена.',
+          err_name: 'Пожалуйста, укажите ваше имя.',
+          err_email: 'Введите корректный адрес электронной почты.',
+          err_message: 'Введите сообщение (не менее 10 символов).',
+        },
+        ka: {
+          nav_about: 'შესახებ',
+          nav_skills: 'უნარები',
+          nav_projects: 'პროექტები',
+          nav_contact: 'კონტაქტი',
+          btn_print_cv: 'CV-ის ბეჭდვა / შენახვა',
+          btn_cv_short: 'CV',
+          hero_status: 'ღია ვარ Front-End და Full-Stack შეთავაზებებისთვის',
+          hero_role_tag: 'Front-End & Full-Stack დეველოპერი',
+          hero_headline: 'სუფთა ინტერფეისები და სანდო ვებ-სისტემები სიზუსტით.',
+          hero_subheadline:
+            'Front-End და ვებ-დეველოპერი — ვქმნი რესპონსიულ React აპლიკაციებსა და full-stack გადაწყვეტილებებს ფინანსების, რისკების მართვისა და მედიცინის გამოცდილებით გამყარებული ანალიტიკური მიდგომით.',
+          cta_projects: 'პროექტების ნახვა',
+          cta_contact: 'დამიკავშირდით',
+          cta_cv: 'CV-ის გადმოწერა / ბეჭდვა',
+          about_kicker: '01 / შესახებ და გამოცდილება',
+          about_title: 'ინჟინრული სიცხადე ანალიტიკურ საფუძველზე.',
+          about_col1_label: 'ვებ-დეველოპმენტი',
+          about_col1_heading: 'Front-End და Full-Stack შესრულება',
+          about_p1:
+            'მე ვარ იური მედულაშვილი (Medula), Front-End და ვებ-დეველოპერი. ვაქცევ რთულ პროცესებს მარტივ, სწრაფ და მარტივად სამართავ ინტერფეისებად JavaScript-ის, TypeScript-ის, React-ის, Node.js-ის, Express-ისა და MongoDB-ის გამოყენებით.',
+          about_p2:
+            'სტეიტის მართვისას, API-ების ინტეგრაციისას თუ ადაპტირებისას პრიორიტეტს ვანიჭებ სუფთა კოდს, პროგნოზირებად ქცევას და პრაქტიკულ გამოყენებადობას.',
+          about_col2_label: 'მულტიდისციპლინური გამოცდილება',
+          about_col2_heading: 'ფინანსები, რისკები და მედიცინა',
+          about_p3:
+            'ვებ-დეველოპმენტამდე ვმუშაობდი საფინანსო სექტორში (პრობლემური აქტივები, სამართლებრივი დავები, კომპლაენსი და რისკების მართვა) და მედიცინაში. ეს გამოცდილება აძლიერებს დეტალებზე ყურადღებას და სტრუქტურულ აზროვნებას.',
+          about_pt1: 'რისკებისა და კომპლაენსის მიდგომა ვალიდაციასა და შეცდომების დამუშავებაში',
+          about_pt2: 'სისტემური ანალიზი სტეიტისა და API-ის გამართვისას',
+          about_pt3: 'მკაფიო კომუნიკაცია ტექნიკურ და არატექნიკურ გუნდებთან',
+          skills_kicker: '02 / უნარები და ხელსაწყოები',
+          skills_title: 'ფოკუსირებული სტეკი თანამედროვე ვებ-აპებისთვის.',
+          skill_tab_all: 'ყველა',
+          skill_tab_frontend: 'Frontend',
+          skill_tab_backend: 'Backend და მონაცემები',
+          skill_tab_tooling: 'UI და ხელსაწყოები',
+          projects_kicker: '03 / რჩეული პროექტები',
+          projects_title: 'პრაქტიკული აპლიკაციები და ინტერაქტიული მოდულები.',
+          proj_tab_all: 'ყველა',
+          proj_tab_fullstack: 'Full-Stack & React',
+          proj_tab_api: 'API & ინტერაქტიული',
+          proj_details_btn: 'დეტალები და პრევიუ',
+          contact_kicker: '04 / კონტაქტი',
+          contact_title: 'შევქმნათ სანდო პროდუქტი.',
+          contact_subtitle:
+            'ღია ვარ Front-End / Full-Stack პოზიციებისა და საინტერესო პროექტებისთვის. მომწერეთ პირდაპირ ელფოსტაზე ან შეავსეთ ფორმა.',
+          contact_email_label: 'პირდაპირი ელფოსტა',
+          btn_copy: 'კოპირება',
+          contact_handle_label: 'დეველოპერის სახელი',
+          contact_portfolio_label: 'წინა არქივი',
+          contact_response_label: 'პასუხის დრო',
+          contact_response_val: '24 საათში',
+          form_name: 'თქვენი სახელი *',
+          form_email: 'ელფოსტა *',
+          form_topic: 'მიმართვის ტიპი',
+          form_message: 'შეტყობინება *',
+          form_submit: 'გაგზავნა',
+          confirm_title: 'შეტყობინება დადასტურდა',
+          confirm_desc: 'მადლობა მოწერისთვის. თქვენი შეტყობინების შეჯამება:',
+          confirm_again: 'ახალი შეტყობინების გაგზავნა',
+          footer_note: 'შექმნილია სუფთა სტრუქტურით, React-პატერნებითა და მინიმალისტური მუქი UI-ით.',
+          modal_stack_label: 'ტექნოლოგიური სტეკი',
+          modal_arch_label: 'არქიტექტურული შენიშვნები',
+          modal_features_label: 'ძირითადი ფუნქციები',
+          modal_preview_label: 'ინტერაქტიული მინი-პრევიუ',
+          modal_live_state: 'ლოკალური სტეიტი',
+          modal_live_demo: 'Live Demo',
+          modal_repo: 'GitHub რეპოზიტორია',
+          modal_close: 'დახურვა',
+          toast_copied: 'ელფოსტა დაკოპირდა.',
+          toast_sent: 'შეტყობინება გადამოწმდა და მზადაა.',
+          err_name: 'გთხოვთ შეიყვანოთ სახელი.',
+          err_email: 'გთხოვთ შეიყვანოთ სწორი ელფოსტა.',
+          err_message: 'გთხოვთ შეიყვანოთ შეტყობინება (მინიმუმ 10 სიმბოლო).',
+        },
+      };
+
+      // =========================================================================
+      // 2. SKILLS MATRIX DATA
+      // =========================================================================
+      const SKILL_GROUPS = [
+        {
+          id: 'frontend',
+          title: { en: 'Frontend Engineering', ru: 'Frontend-разработка', ka: 'Frontend დეველოპმენტი' },
+          subtitle: { en: 'Core web & component state', ru: 'Основы веба и состояние UI', ka: 'ვებ-საფუძვლები და UI სტეიტი' },
+          items: [
+            { name: 'HTML5 & Semantic Markup', level: 'Core' },
+            { name: 'CSS3 & Responsive Layouts', level: 'Core' },
+            { name: 'JavaScript (ES6+)', level: 'Core' },
+            { name: 'TypeScript', level: 'Proficient' },
+            { name: 'React.js', level: 'Proficient' },
+          ],
+        },
+        {
+          id: 'backend',
+          title: { en: 'Backend & Data', ru: 'Backend и данные', ka: 'Backend და მონაცემები' },
+          subtitle: { en: 'APIs, routing & persistence', ru: 'API, маршрутизация и БД', ka: 'API, როუტინგი და ბაზები' },
+          items: [
+            { name: 'Node.js', level: 'Proficient' },
+            { name: 'Express.js', level: 'Proficient' },
+            { name: 'MongoDB', level: 'Proficient' },
+            { name: 'REST APIs & Client Routing', level: 'Applied' },
+          ],
+        },
+        {
+          id: 'tooling',
+          title: { en: 'UI Libraries & Tooling', ru: 'UI-библиотеки и инструменты', ka: 'UI ბიბლიოთეკები და ხელსაწყოები' },
+          subtitle: { en: 'Design systems & daily workflow', ru: 'Компоненты и рабочий процесс', ka: 'კომპონენტები და სამუშაო გარემო' },
+          items: [
+            { name: 'Bootstrap', level: 'Applied' },
+            { name: 'Material UI', level: 'Applied' },
+            { name: 'Git & GitHub', level: 'Core' },
+            { name: 'VS Code & macOS', level: 'Daily' },
+          ],
+        },
+      ];
+
+      // =========================================================================
+      // 3. PROJECTS DATA (4 CORE PROJECTS + ARCHITECTURE & SANDBOX CONFIG)
+      // =========================================================================
+      const PROJECTS = [
+        {
+          id: 'food-ordering',
+          category: 'fullstack-react',
+          categoryLabel: 'Full-Stack & React',
+          title: 'Online Food Ordering System',
+          shortDesc:
+            'Full-stack web application for browsing categorized menus, managing shopping cart state, running checkout flows, and simulating order payments.',
+          stack: ['React', 'Node.js', 'Express', 'MongoDB', 'JavaScript', 'CSS3'],
+          architecture:
+            'Decoupled client UI communicating with Express REST endpoints backed by MongoDB collections for menu items, cart totals, and simulated order records.',
+          features: [
+            'Dynamic menu browsing with category filtering and item availability',
+            'Reactive shopping cart state with quantity adjustments and subtotal calculation',
+            'Structured checkout workflow with simulated payment validation & order summary',
+          ],
+          demoUrl: 'https://imedula.github.io/portfolio/',
+          repoUrl: 'https://github.com/imedula',
+          sandboxType: 'food',
+        },
+        {
+          id: 'fortune-game',
+          category: 'api-interactive',
+          categoryLabel: 'API & Interactive Apps',
+          title: 'Fortune',
+          shortDesc:
+            'Interactive higher/lower card-guessing web game featuring live clock updates, streak tracking, and instant round feedback.',
+          stack: ['JavaScript (ES6+)', 'HTML5', 'CSS3', 'Live Clock API'],
+          architecture:
+            'Deterministic card-comparison state engine paired with an interval-driven live clock header and streak/score counters that update immediately per guess.',
+          features: [
+            'Higher / Lower card prediction mechanics with clear win/streak state',
+            'Live real-time clock display integrated into the game HUD',
+            'Score & streak counter with instant reset and replay flow',
+          ],
+          demoUrl: 'https://imedula.github.io/portfolio/',
+          repoUrl: 'https://github.com/imedula',
+          sandboxType: 'fortune',
+        },
+        {
+          id: 'react-todo',
+          category: 'fullstack-react',
+          categoryLabel: 'Full-Stack & React',
+          title: 'React ToDo List Manager',
+          shortDesc:
+            'Task management application built around React state management, completion filters, CRUD actions, and client-side routing.',
+          stack: ['React', 'JavaScript', 'Client Routing', 'CSS3'],
+          architecture:
+            'Modular component tree separating task creation, status toggling, and filter views so state updates remain predictable and easy to extend.',
+          features: [
+            'Create, toggle completion, and delete tasks cleanly',
+            'Filter tasks by All, Active, or Completed status',
+            'Multi-view client routing structure for organized task management',
+          ],
+          demoUrl: 'https://imedula.github.io/portfolio/',
+          repoUrl: 'https://github.com/imedula',
+          sandboxType: 'todo',
+        },
+        {
+          id: 'weather-app',
+          category: 'api-interactive',
+          categoryLabel: 'API & Interactive Apps',
+          title: 'Weather App',
+          shortDesc:
+            'React weather application powered by the OpenWeather API with city search, real-time conditions, and local time zone context.',
+          stack: ['React', 'OpenWeather API', 'JavaScript', 'CSS3'],
+          architecture:
+            'Asynchronous fetch layer querying OpenWeather endpoints with loading/error states, normalizing temperature, condition, and time zone offset data.',
+          features: [
+            'City search for live weather conditions and temperature readouts',
+            'Local time zone calculation derived from city offset data',
+            'Clean handling of empty queries, loading states, and invalid cities',
+          ],
+          demoUrl: 'https://imedula.github.io/portfolio/',
+          repoUrl: 'https://github.com/imedula',
+          sandboxType: 'weather',
+        },
+      ];
+
+      // =========================================================================
+      // 4. APPLICATION STATE
+      // =========================================================================
+      let currentLang = 'en';
+      let currentSkillFilter = 'all';
+      let currentProjectFilter = 'all';
+      let activeModalProjectId = null;
+      let fortuneClockInterval = null;
+
+      // Local interactive sandbox states
+      const foodMenu = [
+        { id: 'bowl', name: 'Herb Chicken Bowl', price: 11.5 },
+        { id: 'wrap', name: 'Crispy Falafel Wrap', price: 8.5 },
+        { id: 'tea', name: 'Ginger Citrus Tea', price: 3.5 },
+      ];
+      let foodCart = { bowl: 1, tea: 1 };
+
+      let fortuneCurrentCard = 7;
+      let fortuneStreak = 2;
+      let fortuneScore = 140;
+      let fortuneFeedback = 'Guess if the next card (1–13) is Higher or Lower.';
+
+      let todoItems = [
+        { id: 1, text: 'Refactor React state hooks', done: true },
+        { id: 2, text: 'Verify API error boundary states', done: false },
+      ];
+      let todoFilter = 'all';
+
+      const mockWeatherCities = {
+        Tbilisi: { temp: '14°C', condition: 'Clear Sky', humidity: '58%', tz: 'UTC+4' },
+        Rustavi: { temp: '15°C', condition: 'Light Breeze', humidity: '54%', tz: 'UTC+4' },
+        Berlin: { temp: '6°C', condition: 'Overcast', humidity: '76%', tz: 'UTC+1' },
+        Tokyo: { temp: '12°C', condition: 'Partly Cloudy', humidity: '49%', tz: 'UTC+9' },
+      };
+
+      // =========================================================================
+      // 5. TOAST HELPER (NO alert() OR confirm())
+      // =========================================================================
+      function showToast(message) {
+        const container = document.getElementById('toast-container');
+        if (!container) return;
+
+        const toast = document.createElement('div');
+        toast.className =
+          'pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl bg-[#161f1b] border border-emerald-500/40 text-xs sm:text-sm text-white shadow-xl transition-all duration-300';
+        toast.innerHTML = `
+          <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+          <span>${escapeHTML(message)}</span>
+        `;
+        container.appendChild(toast);
+
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transform = 'translateY(8px)';
+          setTimeout(() => toast.remove(), 300);
+        }, 2800);
+      }
+
+      function escapeHTML(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      // =========================================================================
+      // 6. LANGUAGE SWITCHING (EN / RU / KA)
+      // =========================================================================
+      function applyLanguage(lang) {
+        if (!TRANSLATIONS[lang]) return;
+        currentLang = lang;
+        document.documentElement.lang = lang;
+
+        // Update active button styles
+        document.querySelectorAll('.lang-btn').forEach((btn) => {
+          const isSelected = btn.dataset.lang === lang;
+          btn.className = isSelected
+            ? 'lang-btn px-2.5 py-1.5 rounded-md font-medium transition cursor-pointer bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
+            : 'lang-btn px-2.5 py-1.5 rounded-md font-medium transition cursor-pointer text-zinc-400 hover:text-white border border-transparent';
+        });
+
+        // Update all [data-i18n] elements
+        const dict = TRANSLATIONS[lang];
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key]) {
+            el.textContent = dict[key];
+          }
+        });
+
+        // Re-render dynamic grids so localized titles update seamlessly
+        renderSkills();
+        renderProjects();
+      }
+
+      // =========================================================================
+      // 7. SKILLS MATRIX RENDERING & FILTERING
+      // =========================================================================
+      function renderSkills() {
+        const grid = document.getElementById('skills-grid');
+        if (!grid) return;
+
+        const filteredGroups =
+          currentSkillFilter === 'all'
+            ? SKILL_GROUPS
+            : SKILL_GROUPS.filter((g) => g.id === currentSkillFilter);
+
+        grid.className =
+          filteredGroups.length === 1
+            ? 'grid grid-cols-1 max-w-xl gap-6'
+            : 'grid grid-cols-1 md:grid-cols-3 gap-6';
+
+        grid.innerHTML = filteredGroups
+          .map(
+            (group) => `
+          <div class="bg-[#111714] border border-[#1f2924] rounded-2xl p-6 flex flex-col justify-between print-card">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <h3 class="font-display text-lg font-bold text-white">${escapeHTML(group.title[currentLang] || group.title.en)}</h3>
+                <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                  ${group.items.length}
+                </span>
+              </div>
+              <p class="text-xs text-zinc-400 mb-5">${escapeHTML(group.subtitle[currentLang] || group.subtitle.en)}</p>
+
+              <div class="space-y-2.5">
+                ${group.items
+                  .map(
+                    (skill) => `
+                  <div class="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-[#0b0f0d] border border-[#1f2924]">
+                    <span class="text-sm text-zinc-200 font-medium">${escapeHTML(skill.name)}</span>
+                    <span class="text-[11px] font-mono text-emerald-400/90">${escapeHTML(skill.level)}</span>
+                  </div>
+                `
+                  )
+                  .join('')}
+              </div>
+            </div>
+          </div>
+        `
+          )
+          .join('');
+      }
+
+      function initSkillTabs() {
+        document.querySelectorAll('.skill-filter-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            currentSkillFilter = btn.dataset.skillFilter;
+            document.querySelectorAll('.skill-filter-btn').forEach((b) => {
+              const active = b === btn;
+              b.setAttribute('aria-selected', active ? 'true' : 'false');
+              b.className = active
+                ? 'skill-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-mono font-medium transition cursor-pointer bg-emerald-500 text-zinc-950'
+                : 'skill-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-mono font-medium transition cursor-pointer text-zinc-400 hover:text-white';
+            });
+            renderSkills();
+          });
+        });
+      }
+
+      // =========================================================================
+      // 8. PROJECTS SHOWCASE RENDERING & FILTERING
+      // =========================================================================
+      function renderProjects() {
+        const grid = document.getElementById('projects-grid');
+        if (!grid) return;
+
+        const filtered =
+          currentProjectFilter === 'all'
+            ? PROJECTS
+            : PROJECTS.filter((p) => p.category === currentProjectFilter);
+
+        const detailsLabel = TRANSLATIONS[currentLang]?.proj_details_btn || 'Details & Preview';
+
+        grid.innerHTML = filtered
+          .map(
+            (proj) => `
+          <article
+            data-open-project="${escapeHTML(proj.id)}"
+            class="group bg-[#111714] hover:bg-[#141c18] border border-[#1f2924] hover:border-emerald-500/40 rounded-2xl p-6 flex flex-col justify-between transition cursor-pointer print-card"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-3">
+                <span class="font-mono text-xs text-emerald-400">${escapeHTML(proj.categoryLabel)}</span>
+                <span class="font-mono text-[11px] text-zinc-500 group-hover:text-emerald-400 transition">↗</span>
+              </div>
+
+              <h3 class="font-display text-xl font-bold text-white group-hover:text-emerald-300 transition mb-2.5">
+                ${escapeHTML(proj.title)}
+              </h3>
+
+              <p class="text-sm text-zinc-400 leading-relaxed mb-5">
+                ${escapeHTML(proj.shortDesc)}
+              </p>
+            </div>
+
+            <div>
+              <div class="flex flex-wrap gap-1.5 mb-5">
+                ${proj.stack
+                  .map(
+                    (tech) => `
+                  <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-[#0b0f0d] text-zinc-300 border border-[#1f2924]">
+                    ${escapeHTML(tech)}
+                  </span>
+                `
+                  )
+                  .join('')}
+              </div>
+
+              <div class="pt-4 border-t border-[#1f2924] flex items-center justify-between no-print">
+                <span class="text-xs font-mono text-zinc-500">${escapeHTML(proj.features[0])}</span>
+                <button
+                  type="button"
+                  data-open-project="${escapeHTML(proj.id)}"
+                  class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-mono font-medium bg-[#161f1b] group-hover:bg-emerald-500 text-zinc-200 group-hover:text-zinc-950 border border-[#2b3a33] group-hover:border-emerald-500 transition cursor-pointer shrink-0"
+                >
+                  <span>${escapeHTML(detailsLabel)}</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        `
+          )
+          .join('');
+
+        // Attach click handlers for opening modal
+        grid.querySelectorAll('[data-open-project]').forEach((el) => {
+          el.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const id = el.getAttribute('data-open-project');
+            openProjectModal(id);
+          });
+        });
+      }
+
+      function initProjectTabs() {
+        document.querySelectorAll('.project-filter-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            currentProjectFilter = btn.dataset.projectFilter;
+            document.querySelectorAll('.project-filter-btn').forEach((b) => {
+              const active = b === btn;
+              b.setAttribute('aria-selected', active ? 'true' : 'false');
+              b.className = active
+                ? 'project-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-mono font-medium transition cursor-pointer bg-emerald-500 text-zinc-950'
+                : 'project-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-mono font-medium transition cursor-pointer text-zinc-400 hover:text-white';
+            });
+            renderProjects();
+          });
+        });
+      }
+
+      // =========================================================================
+      // 9. PROJECT MODAL & INTERACTIVE MINI-PREVIEWS
+      // =========================================================================
+      function openProjectModal(projectId) {
+        const project = PROJECTS.find((p) => p.id === projectId);
+        if (!project) return;
+
+        activeModalProjectId = project.id;
+
+        document.getElementById('modal-project-category').textContent = project.categoryLabel;
+        document.getElementById('modal-project-title').textContent = project.title;
+        document.getElementById('modal-project-summary').textContent = project.shortDesc;
+        document.getElementById('modal-project-arch').textContent = project.architecture;
+
+        document.getElementById('modal-project-stack').innerHTML = project.stack
+          .map(
+            (tech) => `
+          <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-[#0b0f0d] text-emerald-300 border border-emerald-500/25">
+            ${escapeHTML(tech)}
+          </span>
+        `
+          )
+          .join('');
+
+        document.getElementById('modal-project-features').innerHTML = project.features
+          .map(
+            (feat) => `
+          <li class="flex items-start gap-2">
+            <span class="text-emerald-400 font-mono">•</span>
+            <span>${escapeHTML(feat)}</span>
+          </li>
+        `
+          )
+          .join('');
+
+        document.getElementById('modal-demo-link').href = project.demoUrl;
+        document.getElementById('modal-repo-link').href = project.repoUrl;
+
+        renderModalSandbox(project.sandboxType);
+
+        const modal = document.getElementById('project-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeProjectModal() {
+        const modal = document.getElementById('project-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+        activeModalProjectId = null;
+
+        if (fortuneClockInterval) {
+          clearInterval(fortuneClockInterval);
+          fortuneClockInterval = null;
+        }
+      }
+
+      function renderModalSandbox(type) {
+        const sandbox = document.getElementById('modal-interactive-sandbox');
+        if (!sandbox) return;
+
+        if (fortuneClockInterval) {
+          clearInterval(fortuneClockInterval);
+          fortuneClockInterval = null;
+        }
+
+        if (type === 'food') {
+          const total = foodMenu.reduce((sum, item) => sum + item.price * (foodCart[item.id] || 0), 0);
+          sandbox.innerHTML = `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="space-y-2">
+                <p class="text-xs font-mono text-zinc-400 mb-2">Menu Items</p>
+                ${foodMenu
+                  .map(
+                    (item) => `
+                  <div class="flex items-center justify-between px-3 py-2 rounded-lg bg-[#111714] border border-[#1f2924] text-xs">
+                    <div>
+                      <div class="text-white font-medium">${escapeHTML(item.name)}</div>
+                      <div class="font-mono text-emerald-400">$${item.price.toFixed(2)}</div>
+                    </div>
+                    <button
+                      type="button"
+                      data-add-food="${escapeHTML(item.id)}"
+                      class="px-2.5 py-1 rounded bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 font-mono cursor-pointer"
+                    >
+                      + Add
+                    </button>
+                  </div>
+                `
+                  )
+                  .join('')}
+              </div>
+
+              <div class="flex flex-col justify-between px-3.5 py-3 rounded-lg bg-[#111714] border border-[#1f2924]">
+                <div>
+                  <p class="text-xs font-mono text-zinc-400 mb-2">Cart & Checkout Simulation</p>
+                  <div class="space-y-1.5 text-xs">
+                    ${
+                      foodMenu.filter((i) => (foodCart[i.id] || 0) > 0).length === 0
+                        ? '<p class="text-zinc-500 font-mono">Cart is empty</p>'
+                        : foodMenu
+                            .filter((i) => (foodCart[i.id] || 0) > 0)
+                            .map(
+                              (i) => `
+                          <div class="flex items-center justify-between text-zinc-200">
+                            <span>${escapeHTML(i.name)} × ${foodCart[i.id]}</span>
+                            <span class="font-mono">$${(i.price * foodCart[i.id]).toFixed(2)}</span>
+                          </div>
+                        `
+                            )
+                            .join('')
+                    }
+                  </div>
+                </div>
+
+                <div class="pt-3 mt-3 border-t border-[#1f2924]">
+                  <div class="flex items-center justify-between text-xs font-mono mb-2.5">
+                    <span class="text-zinc-400">Total</span>
+                    <span class="text-emerald-400 font-semibold">$${total.toFixed(2)}</span>
+                  </div>
+                  <div class="flex gap-2">
+                    <button
+                      type="button"
+                      id="sim-checkout-btn"
+                      class="flex-1 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-zinc-950 transition cursor-pointer"
+                    >
+                      Simulate Order
+                    </button>
+                    <button
+                      type="button"
+                      id="clear-cart-btn"
+                      class="px-3 py-1.5 rounded-lg text-xs font-mono bg-[#161f1b] text-zinc-400 hover:text-white border border-[#1f2924] cursor-pointer"
+                    >
+                      Clear
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+
+          sandbox.querySelectorAll('[data-add-food]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const id = btn.getAttribute('data-add-food');
+              foodCart[id] = (foodCart[id] || 0) + 1;
+              renderModalSandbox('food');
+            });
+          });
+
+          document.getElementById('clear-cart-btn')?.addEventListener('click', () => {
+            foodCart = {};
+            renderModalSandbox('food');
+          });
+
+          document.getElementById('sim-checkout-btn')?.addEventListener('click', () => {
+            if (total <= 0) {
+              showToast('Add at least one item to simulate checkout.');
+              return;
+            }
+            showToast(`Simulated order confirmed ($${total.toFixed(2)}).`);
+            foodCart = {};
+            renderModalSandbox('food');
+          });
+        } else if (type === 'fortune') {
+          const formatNow = () => new Date().toLocaleTimeString([], { hour12: false });
+
+          sandbox.innerHTML = `
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div class="flex items-center gap-4">
+                <div class="w-16 h-20 rounded-xl bg-[#111714] border border-emerald-500/40 flex flex-col items-center justify-center">
+                  <span class="text-[10px] font-mono text-zinc-500">CARD</span>
+                  <span class="font-display text-2xl font-extrabold text-emerald-400">${fortuneCurrentCard}</span>
+                </div>
+                <div class="space-y-1">
+                  <div class="text-xs font-mono text-zinc-400">
+                    Live Time: <span id="fortune-live-clock" class="text-white">${formatNow()}</span>
+                  </div>
+                  <div class="text-xs font-mono text-zinc-300">
+                    Streak: <span class="text-emerald-400">${fortuneStreak}</span> · Score: <span class="text-white">${fortuneScore}</span>
+                  </div>
+                  <p class="text-xs text-zinc-400">${escapeHTML(fortuneFeedback)}</p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  data-guess="higher"
+                  class="px-3.5 py-2 rounded-lg text-xs font-mono font-semibold bg-emerald-500 hover:bg-emerald-400 text-zinc-950 transition cursor-pointer"
+                >
+                  ↑ Higher
+                </button>
+                <button
+                  type="button"
+                  data-guess="lower"
+                  class="px-3.5 py-2 rounded-lg text-xs font-mono font-semibold bg-[#161f1b] hover:bg-[#1f2924] text-white border border-[#2b3a33] transition cursor-pointer"
+                >
+                  ↓ Lower
+                </button>
+              </div>
+            </div>
+          `;
+
+          fortuneClockInterval = setInterval(() => {
+            const clockEl = document.getElementById('fortune-live-clock');
+            if (clockEl) clockEl.textContent = formatNow();
+          }, 1000);
+
+          sandbox.querySelectorAll('[data-guess]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const guess = btn.getAttribute('data-guess');
+              let nextCard = Math.floor(Math.random() * 13) + 1;
+              if (nextCard === fortuneCurrentCard) {
+                nextCard = (fortuneCurrentCard % 13) + 1;
+              }
+
+              const won =
+                (guess === 'higher' && nextCard > fortuneCurrentCard) ||
+                (guess === 'lower' && nextCard < fortuneCurrentCard);
+
+              if (won) {
+                fortuneStreak += 1;
+                fortuneScore += 25 * fortuneStreak;
+                fortuneFeedback = `Nice! ${nextCard} is ${guess} than ${fortuneCurrentCard}.`;
+              } else {
+                fortuneStreak = 0;
+                fortuneFeedback = `Missed: next card was ${nextCard} (previous ${fortuneCurrentCard}).`;
+              }
+
+              fortuneCurrentCard = nextCard;
+              renderModalSandbox('fortune');
+            });
+          });
+        } else if (type === 'todo') {
+          const visibleTodos = todoItems.filter((t) => {
+            if (todoFilter === 'active') return !t.done;
+            if (todoFilter === 'completed') return t.done;
+            return true;
+          });
+
+          sandbox.innerHTML = `
+            <div class="space-y-3">
+              <div class="flex gap-2">
+                <input
+                  type="text"
+                  id="sandbox-todo-input"
+                  placeholder="Add a task..."
+                  class="flex-1 px-3 py-1.5 rounded-lg bg-[#111714] border border-[#1f2924] focus:border-emerald-500 focus:outline-none text-xs text-white"
+                />
+                <button
+                  type="button"
+                  id="sandbox-todo-add"
+                  class="px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-emerald-500 hover:bg-emerald-400 text-zinc-950 cursor-pointer"
+                >
+                  Add
+                </button>
+              </div>
+
+              <div class="flex items-center gap-1.5 text-[11px] font-mono">
+                ${['all', 'active', 'completed']
+                  .map(
+                    (f) => `
+                  <button
+                    type="button"
+                    data-todo-filter="${f}"
+                    class="px-2.5 py-1 rounded capitalize cursor-pointer ${
+                      todoFilter === f
+                        ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
+                        : 'bg-[#111714] text-zinc-400 hover:text-white border border-[#1f2924]'
+                    }"
+                  >
+                    ${f}
+                  </button>
+                `
+                  )
+                  .join('')}
+              </div>
+
+              <div class="space-y-1.5 max-h-36 overflow-y-auto">
+                ${
+                  visibleTodos.length === 0
+                    ? '<p class="text-xs font-mono text-zinc-500 py-2">No tasks in this view.</p>'
+                    : visibleTodos
+                        .map(
+                          (item) => `
+                      <div class="flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg bg-[#111714] border border-[#1f2924] text-xs">
+                        <button
+                          type="button"
+                          data-toggle-todo="${item.id}"
+                          class="flex items-center gap-2 text-left flex-1 cursor-pointer ${
+                            item.done ? 'line-through text-zinc-500' : 'text-zinc-200'
+                          }"
+                        >
+                          <span class="font-mono text-emerald-400">${item.done ? '[✓]' : '[ ]'}</span>
+                          <span>${escapeHTML(item.text)}</span>
+                        </button>
+                        <button
+                          type="button"
+                          data-delete-todo="${item.id}"
+                          class="text-zinc-500 hover:text-rose-400 font-mono px-1 cursor-pointer"
+                          title="Delete task"
+                        >
+                          ×
+                        </button>
+                      </div>
+                    `
+                        )
+                        .join('')
+                }
+              </div>
+            </div>
+          `;
+
+          document.getElementById('sandbox-todo-add')?.addEventListener('click', () => {
+            const input = document.getElementById('sandbox-todo-input');
+            const val = input?.value.trim();
+            if (!val) return;
+            todoItems.unshift({ id: Date.now(), text: val, done: false });
+            renderModalSandbox('todo');
+          });
+
+          sandbox.querySelectorAll('[data-todo-filter]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              todoFilter = btn.getAttribute('data-todo-filter');
+              renderModalSandbox('todo');
+            });
+          });
+
+          sandbox.querySelectorAll('[data-toggle-todo]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const id = Number(btn.getAttribute('data-toggle-todo'));
+              todoItems = todoItems.map((t) => (t.id === id ? { ...t, done: !t.done } : t));
+              renderModalSandbox('todo');
+            });
+          });
+
+          sandbox.querySelectorAll('[data-delete-todo]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const id = Number(btn.getAttribute('data-delete-todo'));
+              todoItems = todoItems.filter((t) => t.id !== id);
+              renderModalSandbox('todo');
+            });
+          });
+        } else if (type === 'weather') {
+          const initialCity = 'Tbilisi';
+          const renderCity = (cityName) => {
+            const info = mockWeatherCities[cityName] || mockWeatherCities.Tbilisi;
+            const readout = document.getElementById('weather-readout');
+            if (!readout) return;
+            readout.innerHTML = `
+              <div class="flex flex-wrap items-center justify-between gap-4 px-3.5 py-3 rounded-lg bg-[#111714] border border-[#1f2924]">
+                <div>
+                  <div class="text-sm font-semibold text-white">${escapeHTML(cityName)}</div>
+                  <div class="text-xs text-zinc-400">${escapeHTML(info.condition)} · ${escapeHTML(info.tz)}</div>
+                </div>
+                <div class="text-right font-mono">
+                  <div class="text-lg font-bold text-emerald-400">${escapeHTML(info.temp)}</div>
+                  <div class="text-[11px] text-zinc-400">Humidity: ${escapeHTML(info.humidity)}</div>
+                </div>
+              </div>
+            `;
+          };
+
+          sandbox.innerHTML = `
+            <div class="space-y-3">
+              <div class="flex flex-wrap gap-1.5">
+                ${Object.keys(mockWeatherCities)
+                  .map(
+                    (city) => `
+                  <button
+                    type="button"
+                    data-weather-city="${escapeHTML(city)}"
+                    class="px-3 py-1 rounded-lg text-xs font-mono bg-[#111714] hover:bg-emerald-500/15 text-zinc-200 hover:text-emerald-300 border border-[#1f2924] transition cursor-pointer"
+                  >
+                    ${escapeHTML(city)}
+                  </button>
+                `
+                  )
+                  .join('')}
+              </div>
+              <div id="weather-readout"></div>
+            </div>
+          `;
+
+          renderCity(initialCity);
+          sandbox.querySelectorAll('[data-weather-city]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              renderCity(btn.getAttribute('data-weather-city'));
+            });
+          });
+        }
+      }
+
+      // =========================================================================
+      // 10. CONTACT FORM VALIDATION & COPY TO CLIPBOARD
+      // =========================================================================
+      function initContactSection() {
+        const copyBtn = document.getElementById('copy-email-btn');
+        const emailEl = document.getElementById('email-display');
+
+        copyBtn?.addEventListener('click', () => {
+          const emailText = emailEl?.textContent?.trim() || 'iuri.medulashvili@example.com';
+          try {
+            const tempInput = document.createElement('input');
+            tempInput.value = emailText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+          } catch (err) {
+            // Fallback silently if execCommand is unavailable
+          }
+          showToast(TRANSLATIONS[currentLang]?.toast_copied || 'Email copied.');
+        });
+
+        const form = document.getElementById('contact-form');
+        const confirmationBox = document.getElementById('contact-confirmation');
+        const summaryBox = document.getElementById('confirmation-summary');
+        const resetBtn = document.getElementById('reset-contact-btn');
+
+        form?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
+
+          const nameInput = document.getElementById('sender-name');
+          const emailInput = document.getElementById('sender-email');
+          const topicInput = document.getElementById('sender-topic');
+          const messageInput = document.getElementById('sender-message');
+
+          const errName = document.getElementById('error-name');
+          const errEmail = document.getElementById('error-email');
+          const errMessage = document.getElementById('error-message');
+
+          [errName, errEmail, errMessage].forEach((el) => {
+            el.classList.add('hidden');
+            el.textContent = '';
+          });
+
+          const nameVal = nameInput.value.trim();
+          const emailVal = emailInput.value.trim();
+          const topicVal = topicInput.value;
+          const messageVal = messageInput.value.trim();
+
+          let valid = true;
+          if (!nameVal) {
+            errName.textContent = dict.err_name;
+            errName.classList.remove('hidden');
+            valid = false;
+          }
+
+          const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          if (!emailVal || !emailRegex.test(emailVal)) {
+            errEmail.textContent = dict.err_email;
+            errEmail.classList.remove('hidden');
+            valid = false;
+          }
+
+          if (!messageVal || messageVal.length < 10) {
+            errMessage.textContent = dict.err_message;
+            errMessage.classList.remove('hidden');
+            valid = false;
+          }
+
+          if (!valid) return;
+
+          summaryBox.innerHTML = `
+            <div><span class="text-zinc-500">Name:</span> ${escapeHTML(nameVal)}</div>
+            <div><span class="text-zinc-500">Email:</span> ${escapeHTML(emailVal)}</div>
+            <div><span class="text-zinc-500">Topic:</span> ${escapeHTML(topicVal)}</div>
+            <div><span class="text-zinc-500">Message:</span> ${escapeHTML(messageVal)}</div>
+          `;
+
+          form.classList.add('hidden');
+          confirmationBox.classList.remove('hidden');
+          showToast(dict.toast_sent);
+        });
+
+        resetBtn?.addEventListener('click', () => {
+          form.reset();
+          confirmationBox.classList.add('hidden');
+          form.classList.remove('hidden');
+        });
+      }
+
+      // =========================================================================
+      // 11. INITIALIZATION
+      // =========================================================================
+      document.addEventListener('DOMContentLoaded', () => {
+        // Language switcher listeners
+        document.querySelectorAll('.lang-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            applyLanguage(btn.dataset.lang);
+          });
+        });
+
+        // Print / Save CV buttons
+        const triggerPrint = () => window.print();
+        document.getElementById('print-cv-btn')?.addEventListener('click', triggerPrint);
+        document.getElementById('hero-print-cv-btn')?.addEventListener('click', triggerPrint);
+
+        // Modal close interactions
+        document.getElementById('close-modal-btn')?.addEventListener('click', closeProjectModal);
+        document.getElementById('modal-done-btn')?.addEventListener('click', closeProjectModal);
+        document.getElementById('project-modal')?.addEventListener('click', (e) => {
+          if (e.target.id === 'project-modal') {
+            closeProjectModal();
+          }
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && activeModalProjectId) {
+            closeProjectModal();
+          }
+        });
+
+        initSkillTabs();
+        initProjectTabs();
+        initContactSection();
+        applyLanguage('en');
+      });
+    })();
+  </script>
 </body>
 </html>
